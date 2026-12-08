@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Levris — Concept 3 "Switch"
+   Built from the logo: teal + mint on clean white. Framed hero panel,
+   left-aligned bold type, the lever flips "on", bento-style white cards.
+   Loaded after styles.css; only overrides.
+   ========================================================================== */
+
+:root {
+  --paper: #ffffff;
+  --white: #f3f6f5;
+  --card: #ffffff;
+  --ink: #0c1514;
+  --text: #0c1514;
+  --text-muted: #5a6765;
+  --text-faint: #a9b3b1;
+  --line: rgba(12, 40, 36, .09);
+  --line-strong: rgba(12, 40, 36, .15);
+  --fill: #e4ecea;
+  --proof: #6f7d7a;
+
+  /* accent: the logo teal */
+  --blue: #037b73;
+  --blue-2: #05a093;
+  --blue-soft: #dcf2ed;
+  --blue-ink: #025c56;
+  --mint: #9ff0dc;
+  --panel: #edf4f2;   /* was #eaf5f2; toned down ~18% */
+}
+
+::selection { background: var(--mint); color: var(--ink); }
+
+/* ---------- Type: bold and tight ---------- */
+
+.display { font-weight: 600; letter-spacing: -.055em; line-height: .98; }
+.display--hero { font-size: clamp(2.9rem, 7vw, 6.6rem); }
+.display--md   { font-size: clamp(2.3rem, 4.8vw, 4rem); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 13px/1 var(--sans);
+  letter-spacing: .01em;
+  text-transform: none;
+  color: var(--ink);
+}
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px var(--blue-soft);
+}
+
+/* ---------- Nav ---------- */
+
+.nav__links a { text-transform: none; letter-spacing: -.005em; font-size: 14px; }
+.nav__links a:hover { color: var(--blue); }
+.nav.is-scrolled { background: rgba(255, 255, 255, .8); }
+.btn__dot::after { background: var(--mint); }
+.btn--dark:hover { background: #1c2a28; }
+
+/* ---------- Hero: a framed mint panel, text left, lever right ---------- */
+
+.hero {
+  margin: 10px;
+  border-radius: 28px;
+  background:
+    radial-gradient(55% 70% at 88% 85%, rgba(3, 123, 115, .16), transparent 70%),
+    radial-gradient(45% 55% at 0% 0%, rgba(159, 240, 220, .57), transparent 70%),
+    var(--panel);
+}
+/* "off": a gray veil drains the color from the panel */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #eef0ef;
+  opacity: 0;
+  transition: opacity .6s ease;
+  pointer-events: none;
+}
+.hero.is-off::after { opacity: .9; }
+
+/* the lever is a real button: click / tap / keyboard flips it */
+.hero__switch {
+  position: absolute;
+  z-index: 2;
+  right: calc(max(0px, (100% - var(--wrap) - var(--pad) * 2) / 2) + var(--pad));
+  bottom: 56px;
+  width: min(34vw, 430px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;          /* sideways drags move the lever, vertical swipes still scroll */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero__switch.is-dragging { cursor: grabbing; }
+.hero__switch.is-dragging .hero__lever { transform: none; }
+.hero__switch:focus-visible { outline-offset: 8px; border-radius: 20px; }
+.hero__lever { width: 100%; height: auto; transition: transform .25s var(--ease); }
+.hero__switch:hover .hero__lever { transform: translateY(-3px); }
+.hero__switch:active .hero__lever { transform: translateY(1px) scale(.99); }
+.hero__glow { opacity: 0; transition: opacity .7s ease .15s; }
+.hero__switch.is-on .hero__glow { opacity: 1; }
+
+/* small ON / OFF read-out under the base */
+.hero__state {
+  position: absolute;
+  left: 50%;
+  bottom: -30px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.hero__state::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b9c2c0;
+  transition: background-color .3s, box-shadow .3s;
+}
+.hero__switch.is-on .hero__state::before { background: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+
+.hero__inner { align-items: flex-start; text-align: left; }
+.hero__inner .display span { margin-inline: 0; }
+.hero__inner .lead { margin: 26px 0 36px; max-width: 32rem; color: var(--text-muted); text-wrap: pretty; }
+
+.proof { text-align: left; }
+.proof .eyebrow { color: var(--text-muted); }
+.proof .eyebrow::before { display: none; }
+.logos { justify-content: flex-start; }
+
+/* ---------- Recent work: each build is a row card ---------- */
+
+.wins li {
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.wins li:last-child { border-bottom: 1px solid var(--line); }
+.wins__n {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+}
+.quote { border-left-color: var(--mint); border-left-width: 3px; }
+
+/* ---------- Cards ---------- */
+
+/* sections alternate: gray with white cards, white with gray cards */
+.niche {
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: none;
+}
+#services { background: var(--paper); }
+.niche__tag { background: var(--blue-soft); }
+.mini { background: var(--panel); border-color: transparent; }
+.bubble--ai { background: var(--ink); }
+.bubble--ai b { background: var(--mint); color: var(--ink); }
+.mini--rebook .mini-pill { border-color: rgba(3, 123, 115, .3); }
+
+/* process steps become a bento row of cards */
+.steps { column-gap: 14px; row-gap: 14px; }
+.step {
+  padding: 26px 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+.step::before {
+  top: 30px;
+  left: auto;
+  right: 24px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--blue-soft);
+}
+.step h3 { font-weight: 600; letter-spacing: -.035em; }
+
+.principles h3 { font-weight: 600; }
+
+/* ---------- Booking: the mint panel again ---------- */
+
+.final { background: var(--paper); }
+.final__card {
+  background:
+    radial-gradient(50% 60% at 0% 100%, rgba(159, 240, 220, .45), transparent 70%),
+    var(--panel);
+  border-color: transparent;
+  box-shadow: none;
+}
+.booking { background: #fff; border-color: var(--line); }
+.agenda li::before { background-color: var(--blue); }
+
+.ph { background: rgba(3, 123, 115, .07); outline-color: rgba(3, 123, 115, .45); }
+
+/* ---------- Footer ---------- */
+
+.footer { margin: 0 10px 10px; border-radius: 28px; background: var(--ink); }
+
+/* ---------- Small screens: lever sits under the logos ---------- */
+
+@media (max-width: 860px) {
+  .proof { padding-bottom: 240px; }
+  .hero__switch { width: 200px; bottom: 56px; right: var(--pad); }
+}
+
+/* ---------- "Tools we build with": scrolling strip, left -> right (marquee.js) ---------- */
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee .marquee__track {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  gap: 0;
+  padding: 4px 0;
+}
+.marquee__track li { flex: none; margin-right: clamp(40px, 5vw, 72px); white-space: nowrap; }
+.marquee.is-ready .marquee__track { animation: marquee-right var(--marquee-dur, 30s) linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+/* Switch: the strip stays in the left column, clear of the lever */
+@media (min-width: 861px) { .proof .marquee { max-width: min(620px, 52%); } }

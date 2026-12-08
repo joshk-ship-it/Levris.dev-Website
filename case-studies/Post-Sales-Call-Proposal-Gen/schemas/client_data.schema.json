@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Client data for one proposal (extracted from a sales call)",
+  "type": "object",
+  "required": ["client", "call", "headline", "executive_summary", "current_state", "workflows", "options"],
+  "additionalProperties": false,
+  "properties": {
+    "client": {
+      "type": "object",
+      "required": ["company", "contact_name"],
+      "additionalProperties": false,
+      "properties": {
+        "company": { "type": "string", "minLength": 1 },
+        "contact_name": { "type": "string", "minLength": 1 },
+        "contact_title": { "type": "string" },
+        "contact_email": { "type": "string" },
+        "industry": { "type": "string" },
+        "team_size": { "type": "string" },
+        "logo_path": { "type": "string", "description": "Optional path to the client's logo, relative to project root" }
+      }
+    },
+    "call": {
+      "type": "object",
+      "required": ["date"],
+      "additionalProperties": false,
+      "description": "Where the client info came from: a sales call or a job post (e.g. Upwork)",
+      "properties": {
+        "source": { "enum": ["call", "job_post"], "description": "Defaults to call" },
+        "date": { "type": "string", "format": "date", "description": "YYYY-MM-DD: call date, or the date the job was posted/received" },
+        "job_url": { "type": "string" },
+        "attendees": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "proposal_date": { "type": "string", "format": "date", "description": "YYYY-MM-DD. Defaults to today." },
+    "proposal_number": { "type": "string" },
+    "theme": {
+      "type": "object", "additionalProperties": false,
+      "description": "Per-client look, matched to the client's brand or the build. Missing keys fall back to agency_profile.yaml theme.",
+      "properties": {
+        "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "bg": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "font": { "type": "string", "pattern": "^[A-Za-z0-9 ]+$" },
+        "reason": { "type": "string", "description": "Why this theme fits the client (internal, not rendered)" }
+      }
+    },
+    "valid_until": { "type": "string", "format": "date", "description": "Overrides proposal_date + validity_days (also the 'sign by' date)" },
+    "kickoff_date": { "type": "string", "format": "date", "description": "Overrides valid_until + kickoff_offset_days" },
+    "headline": { "type": "string", "minLength": 1, "maxLength": 70, "description": "Cover headline: the outcome in the client's terms" },
+    "headline_highlight": { "type": "string", "description": "A substring of headline rendered in the accent colour" },
+    "subheadline": { "type": "string", "maxLength": 200 },
+    "video": {
+      "type": "object", "additionalProperties": false,
+      "description": "Loom walkthrough block shown under 'What we'll build'. Include the object to show the block; leave url empty to render a blank line to fill in later.",
+      "properties": {
+        "url": { "type": "string", "description": "Loom link. Empty = blank line (renderer warns)." },
+        "heading": { "type": "string", "maxLength": 60 },
+        "text": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "proof_line": { "type": "string", "maxLength": 180, "description": "Front-loaded proof on the Summary page: the most relevant thing Levris.dev has already built, with a real number. Shown/told, not claimed." },
+    "executive_summary": {
+      "type": "array", "minItems": 1, "maxItems": 3,
+      "items": { "type": "string", "maxLength": 420 },
+      "description": "1-3 short paragraphs: their problem in their words, what we'll do, the result"
+    },
+    "outcomes": {
+      "type": "array", "maxItems": 3,
+      "items": {
+        "type": "object", "required": ["value", "label"], "additionalProperties": false,
+        "properties": { "value": { "type": "string", "maxLength": 12 }, "label": { "type": "string", "maxLength": 70 } }
+      },
+      "description": "Up to 3 headline results shown on the summary page, e.g. {value: '11 hrs', label: 'back every week'}"
+    },
+    "current_state": {
+      "type": "object",
+      "required": ["summary"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string", "maxLength": 420 },
+        "quote": {
+          "type": "object", "required": ["text", "speaker"], "additionalProperties": false,
+          "properties": { "text": { "type": "string", "maxLength": 200 }, "speaker": { "type": "string" } }
+        },
+        "stats": {
+          "type": "array", "maxItems": 3,
+          "items": {
+            "type": "object", "required": ["value", "label"], "additionalProperties": false,
+            "properties": { "value": { "type": "string", "maxLength": 10 }, "label": { "type": "string", "maxLength": 70 } }
+          }
+        },
+        "tools": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "cost_items": {
+      "type": "array", "maxItems": 4,
+      "description": "Inputs for the cost-of-inaction maths. Omit or leave empty to hide all ROI sections.",
+      "items": {
+        "type": "object",
+        "required": ["label", "type"],
+        "properties": {
+          "label": { "type": "string" },
+          "type": { "enum": ["hours", "missed_revenue", "monthly"] },
+          "hours_per_week": { "type": "number", "exclusiveMinimum": 0 },
+          "hourly_cost": { "type": "number", "exclusiveMinimum": 0 },
+          "count_per_week": { "type": "number", "exclusiveMinimum": 0 },
+          "count_label": { "type": "string", "description": "Unit for count_per_week, e.g. 'calls'" },
+          "conversion_rate": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+          "conversion_label": { "type": "string", "description": "e.g. 'that would book'" },
+          "value": { "type": "number", "exclusiveMinimum": 0, "description": "Average value of one converted item" },
+          "monthly_amount": { "type": "number", "exclusiveMinimum": 0 },
+          "math_note": { "type": "string", "description": "For type 'monthly': how the figure was reached" }
+        },
+        "allOf": [
+          { "if": { "properties": { "type": { "const": "hours" } } }, "then": { "required": ["hours_per_week", "hourly_cost"] } },
+          { "if": { "properties": { "type": { "const": "missed_revenue" } } }, "then": { "required": ["count_per_week", "conversion_rate", "value"] } },
+          { "if": { "properties": { "type": { "const": "monthly" } } }, "then": { "required": ["monthly_amount"] } }
+        ]
+      }
+    },
+    "recovery_rate": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "Overrides agency default" },
+    "workflows": {
+      "type": "array", "minItems": 1, "maxItems": 6,
+      "items": {
+        "type": "object", "required": ["name", "when", "what_happens", "result"], "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "maxLength": 40 },
+          "when": { "type": "string", "maxLength": 140 },
+          "what_happens": { "type": "string", "maxLength": 240 },
+          "result": { "type": "string", "maxLength": 140 }
+        }
+      }
+    },
+    "timeline": {
+      "type": "array", "minItems": 2, "maxItems": 6,
+      "items": {
+        "type": "object", "required": ["label", "text"], "additionalProperties": false,
+        "properties": { "label": { "type": "string" }, "text": { "type": "string" } }
+      },
+      "description": "Overrides agency default timeline"
+    },
+    "included": { "type": "array", "items": { "type": "string" } },
+    "not_included": { "type": "array", "items": { "type": "string" } },
+    "client_responsibilities": { "type": "array", "items": { "type": "string" } },
+    "options": {
+      "type": "array", "minItems": 1, "maxItems": 3,
+      "items": {
+        "type": "object", "required": ["name", "setup_fee", "monthly_fee", "includes"], "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "maxLength": 20 },
+          "setup_fee": { "type": "number", "minimum": 0 },
+          "monthly_fee": { "type": "number", "minimum": 0 },
+          "includes": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "string", "maxLength": 60 } },
+          "recommended": { "type": "boolean" },
+          "display_price": { "type": "string", "maxLength": 14, "description": "Replaces the big price, e.g. '$32/hr' for hourly work. setup_fee/monthly_fee still drive ROI maths." },
+          "price_note": { "type": "string", "maxLength": 70, "description": "Replaces the line under the price, e.g. 'about 20 hrs a week'" }
+        }
+      }
+    },
+    "payment_terms": { "type": "string" },
+    "guarantee": { "type": "string" },
+    "urgency_note": { "type": "string", "maxLength": 120, "description": "Why start now, in their terms. Completes: 'Sign by X and we start on Y, ...'" },
+    "internal": {
+      "type": "object",
+      "description": "Never rendered. Notes for you: decision makers, budget signals, objections, follow-up.",
+      "properties": {
+        "decision_makers": { "type": "array", "items": { "type": "string" } },
+        "budget_signals": { "type": "string" },
+        "objections": { "type": "array", "items": { "type": "string" } },
+        "review_notes": { "type": "array", "items": { "type": "string" }, "description": "Anything guessed or unclear from the call, for you to check" }
+      }
+    }
+  }
+}

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adam Rapoport | Real Estate</title>
+  <meta name="description" content="Adam Rapoport — licensed real estate professional serving Los Angeles County and San Bernardino County since 2018. Honest, transparent guidance for buyers and sellers." />
+  <!--
+    REDESIGN PASS — dark theme restyle against approved references:
+    references/design-refs/website-main-ref-1-agentvet-hero-cards.png
+    references/design-refs/website-main-ref-2-agentvet-landing.png
+    references/design-refs/website-main-ref-3-agentvet-stats.png
+    references/design-refs/website-inquiry-ref-codesync-contact.png
+    Color tokens sourced verbatim from references/design-tokens.md (v1, shared with CRM).
+    Structure/class names kept where reasonable; this is a restyle + content-correction
+    pass, not a rebuild. Form field set/payload shape is UNCHANGED — see js/form.js and
+    references/lead-schema.md.
+  -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Skip link for keyboard/screen-reader users -->
+  <a class="skip-link" href="#home">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__bar">
+      <a class="brand" href="#home">
+        Adam Rapoport
+        <span class="brand__sub">Real Estate</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+        <span class="sr-only">Toggle navigation menu</span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul class="primary-nav__list">
+          <li><a href="#home" class="primary-nav__link" data-nav-link>Home</a></li>
+          <li><a href="#credentials" class="primary-nav__link" data-nav-link>Credentials</a></li>
+          <li><a href="#about" class="primary-nav__link" data-nav-link>About Me</a></li>
+          <li><a href="#testimonials" class="primary-nav__link" data-nav-link>Testimonials</a></li>
+          <li><a href="#inquiry" class="primary-nav__link primary-nav__link--cta" data-nav-link>Get In Touch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HOME ===================== -->
+    <section id="home" class="section hero" aria-labelledby="home-heading">
+      <div class="container hero__inner">
+        <p class="eyebrow">Licensed Real Estate Professional</p>
+        <h1 id="home-heading">Buying or selling in Los Angeles? <span class="text-gradient">Let's make your next move the easiest one yet.</span></h1>
+        <p class="hero__lede">
+          Adam Rapoport helps buyers and sellers navigate the Los Angeles and San Bernardino
+          County markets with honesty, transparency, and a deep understanding of local trends —
+          treating every client like family, not a one-time transaction.
+        </p>
+
+        <ul class="pill-row" aria-label="Quick facts">
+          <li class="pill">Licensed Since 2018 · 8+ Years Experience</li>
+          <li class="pill">Los Angeles County</li>
+          <li class="pill">San Bernardino County</li>
+        </ul>
+
+        <div class="hero__actions">
+          <a href="#inquiry" class="btn btn--primary">Start an Inquiry</a>
+          <a href="#about" class="btn btn--ghost">Learn More About Adam</a>
+        </div>
+
+        <div class="offer-grid">
+          <div class="offer-card">
+            <span class="pill pill--tag offer-card__tag">For Sellers</span>
+            <p class="offer-card__text">Get a complimentary seller consultation &amp; find out what your home is worth.</p>
+            <a href="#inquiry" class="offer-card__link">Start Your Seller Consultation <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="offer-card">
+            <span class="pill pill--tag offer-card__tag">For Buyers</span>
+            <p class="offer-card__text">Get a complimentary home buyer consultation &amp; learn about what properties are available.</p>
+            <a href="#inquiry" class="offer-card__link">Start Your Buyer Consultation <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CREDENTIALS ===================== -->
+    <section id="credentials" class="section section--alt" aria-labelledby="credentials-heading">
+      <div class="container">
+        <p class="eyebrow">Credentials</p>
+        <h2 id="credentials-heading">Why work with Adam</h2>
+        <p class="section__lede">
+          What's below reflects only what's published and verifiable on Adam Rapoport's own
+          website — no invented figures or awards.
+        </p>
+
+        <ul class="credential-grid" role="list">
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Experience</span>
+            <h3 class="credential-card__title">Years in the industry</h3>
+            <p class="credential-card__desc">Licensed since 2018, with a deep understanding of the real estate market and local trends.</p>
+          </li>
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Client Focus</span>
+            <h3 class="credential-card__title">Tailored to your needs</h3>
+            <p class="credential-card__desc">Takes the time to understand each client's unique situation and tailors service accordingly.</p>
+          </li>
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Inventory</span>
+            <h3 class="credential-card__title">Extensive property database</h3>
+            <p class="credential-card__desc">Access to a wide range of property options across Los Angeles County and San Bernardino County.</p>
+          </li>
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Expertise</span>
+            <h3 class="credential-card__title">Licensed &amp; knowledgeable</h3>
+            <p class="credential-card__desc">A licensed professional providing expert advice and support through the entire buying or selling process.</p>
+          </li>
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Integrity</span>
+            <h3 class="credential-card__title">Honesty &amp; transparency</h3>
+            <p class="credential-card__desc">Prioritizes honesty and transparency at every step, from first conversation to closing.</p>
+          </li>
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Reputation</span>
+            <h3 class="credential-card__title">Trusted by clients</h3>
+            <p class="credential-card__desc">A strong reputation built on integrity, professionalism, and client satisfaction.</p>
+          </li>
+        </ul>
+
+        <!--
+          NEEDS VERIFICATION: adamrapoport.com does not publicly list formal designations,
+          certifications, named awards, or a brokerage affiliation beyond "licensed real
+          estate professional." Do not add any designation/award/brokerage name here unless
+          Adam or the orchestrator supplies a verifiable source — flagged to orchestrator.
+        -->
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ME ===================== -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container about">
+        <div class="about__text">
+          <p class="eyebrow">About Me</p>
+          <h2 id="about-heading">Meet Adam Rapoport</h2>
+          <span class="pill pill--tag about__badge">Licensed Since 2018 · 8+ Years Experience</span>
+
+          <p>
+            Back in 2018, when I first got licensed, I discovered something powerful: my passion
+            for actively listening to people and helping them solve their problems.
+          </p>
+          <p>
+            What started as a simple realization has grown into a much bigger mission.
+          </p>
+          <p>
+            My name is Adam Rapoport, and I'm proud to say that I treat my clients like family.
+            What sets me apart from other agents in Los Angeles is my commitment to going above
+            and beyond in serving my clients.
+          </p>
+          <p>
+            I don't view any transaction as a one-time deal. Instead, I see every relationship as
+            the start of a lifelong journey dedicated to helping you achieve your real estate goals.
+          </p>
+          <p>
+            I look forward to the opportunity to work with you in the future.
+          </p>
+          <p class="about__signature">All the best,<br />Adam Rapoport</p>
+
+          <p class="about__areas">
+            <strong>Areas served:</strong> Los Angeles County and San Bernardino County.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section id="testimonials" class="section section--alt" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <p class="eyebrow">Testimonials</p>
+        <h2 id="testimonials-heading">What clients are saying</h2>
+        <p class="section__lede">Real feedback from Adam's clients, straight from his testimonials page.</p>
+
+        <div class="marquee" data-marquee role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="marquee__controls">
+            <button type="button" class="marquee__toggle" data-marquee-toggle aria-pressed="false">
+              <span data-marquee-toggle-label>Pause animation</span>
+            </button>
+          </div>
+
+          <p class="sr-only" id="marquee-instructions">
+            Testimonials scroll automatically and loop. Hover or tab onto a card to slow the
+            scrolling and highlight it, or use the pause button to stop it completely.
+          </p>
+
+          <div class="marquee__viewport" data-marquee-viewport aria-describedby="marquee-instructions">
+            <ul class="marquee__track" data-marquee-track>
+
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Steven Maynard">
+                  <p class="testimonial-card__quote">&ldquo;Hi just wanted to say thanks for your help and service I am on my way North Carolina 😊 Adam Rapaport lots of helpful information about getting my home 🏡 sold 😊 Thanks again very nice easy sale no problem at all.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Steven Maynard</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Delores Carr">
+                  <p class="testimonial-card__quote">&ldquo;Adam was BEYOND HELPFUL!!! You can truly tell when a person genuinely cares and understands the real estate market. He became an amazing support, educator, and advocate throughout the entire process&hellip;even when it appeared that all hope was lost, he stayed around and made sure we understood each step. Thank you, Adam! We truly appreciate you!&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Delores Carr</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Steve Vassilev">
+                  <p class="testimonial-card__quote">&ldquo;Adam is a very professional real estate agent. He is friendly and helped me throughout the whole process of purchasing my first home. He always shows up on time and is very attentive in any questions I had. He is truly passionate about his real estate career. I will be recommending him to all my family and friends in need of buying or selling a home.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Steve Vassilev</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Claudia Alcauter">
+                  <p class="testimonial-card__quote">&ldquo;Adam helped us a lot in the whole process of purchasing a home. He was always available when questions came up, his response time was very quick and he was also always willing to get on a phone call or meet in person to explain further. Adam did his own research on possible homes that we could like and he was also very open to showing us homes that we sent directly to him. The experience of working with Adam was great.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Claudia Alcauter</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Hope Estheim">
+                  <p class="testimonial-card__quote">&ldquo;Adam is very helpful, friendly, patient and communicates with the customers throughly. He explains everything there's to know about the process and steps of buying/selling houses. He took good care of us. We were looking for a house using a different agent for a few months and all of our offers were turned down. Then there came Adam making the process so easy and got us a house!!! 5/5 I totally recommend him, he'll take good care of you.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Hope Estheim</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from tim schubert">
+                  <p class="testimonial-card__quote">&ldquo;Adam, was awesome. He delivered, was very, attentive to our family needs. Also, he gave 110 percent, very responsive! I was glad I used him and firm.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; tim schubert</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from juan rodriguez">
+                  <p class="testimonial-card__quote">&ldquo;Worked with Adam on a transaction and he is a great agent, professional and responsive. Smooth transaction and highly recommended!&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; juan rodriguez</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Mr. West Repairs">
+                  <p class="testimonial-card__quote">&ldquo;Adam helped me get a great rate on my refinance. He walked me through every step, answered my constant questions, and really just made a stressful process, a bit less stressful.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Mr. West Repairs</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Victor Amezquita">
+                  <p class="testimonial-card__quote">&ldquo;Adam made the whole loan process easy. He was very communicative and I look forward to working with him again.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Victor Amezquita</footer>
+                </blockquote>
+              </li>
+
+              <!-- Duplicate set for a seamless marquee loop. Hidden from assistive tech and
+                   keyboard tab order — the 9 real cards above are the authoritative copy. -->
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Hi just wanted to say thanks for your help and service I am on my way North Carolina 😊 Adam Rapaport lots of helpful information about getting my home 🏡 sold 😊 Thanks again very nice easy sale no problem at all.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Steven Maynard</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Adam was BEYOND HELPFUL!!! You can truly tell when a person genuinely cares and understands the real estate market. He became an amazing support, educator, and advocate throughout the entire process&hellip;even when it appeared that all hope was lost, he stayed around and made sure we understood each step. Thank you, Adam! We truly appreciate you!&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Delores Carr</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Adam is a very professional real estate agent. He is friendly and helped me throughout the whole process of purchasing my first home. He always shows up on time and is very attentive in any questions I had. He is truly passionate about his real estate career. I will be recommending him to all my family and friends in need of buying or selling a home.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Steve Vassilev</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Adam helped us a lot in the whole process of purchasing a home. He was always available when questions came up, his response time was very quick and he was also always willing to get on a phone call or meet in person to explain further. Adam did his own research on possible homes that we could like and he was also very open to showing us homes that we sent directly to him. The experience of working with Adam was great.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Claudia Alcauter</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Adam is very helpful, friendly, patient and communicates with the customers throughly. He explains everything there's to know about the process and steps of buying/selling houses. He took good care of us. We were looking for a house using a different agent for a few months and all of our offers were turned down. Then there came Adam making the process so easy and got us a house!!! 5/5 I totally recommend him, he'll take good care of you.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Hope Estheim</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Adam, was awesome. He delivered, was very, attentive to our family needs. Also, he gave 110 percent, very responsive! I was glad I used him and firm.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; tim schubert</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Worked with Adam on a transaction and he is a great agent, professional and responsive. Smooth transaction and highly recommended!&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; juan rodriguez</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Adam helped me get a great rate on my refinance. He walked me through every step, answered my constant questions, and really just made a stressful process, a bit less stressful.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Mr. West Repairs</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Adam made the whole loan process easy. He was very communicative and I look forward to working with him again.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Victor Amezquita</footer>
+                </blockquote>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LEAD INQUIRY ===================== -->
+    <section id="inquiry" class="section section--inquiry" aria-labelledby="inquiry-heading">
+      <div class="container inquiry">
+        <div class="inquiry__intro">
+          <p class="eyebrow">Get In Touch</p>
+          <h2 id="inquiry-heading">Let's talk</h2>
+          <p class="section__lede">
+            Tell Adam a bit about what you're looking for — buying, selling, or just exploring
+            options — and you'll hear back as soon as possible.
+          </p>
+        </div>
+
+        <div class="inquiry__grid">
+          <form class="lead-form" id="leadForm" novalidate>
+
+            <div class="lead-form__row">
+              <label class="lead-form__label" for="field-name">Full Name <span aria-hidden="true">*</span></label>
+              <input
+                class="lead-form__input"
+                type="text"
+                id="field-name"
+                name="name"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="error-name"
+              />
+              <p class="lead-form__error" id="error-name" role="alert"></p>
+            </div>
+
+            <div class="lead-form__row">
+              <label class="lead-form__label" for="field-email">Email <span aria-hidden="true">*</span></label>
+              <input
+                class="lead-form__input"
+                type="email"
+                id="field-email"
+                name="email"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="error-email"
+              />
+              <p class="lead-form__error" id="error-email" role="alert"></p>
+            </div>
+
+            <div class="lead-form__row">
+              <label class="lead-form__label" for="field-phone">Phone <span aria-hidden="true">*</span></label>
+              <input
+                class="lead-form__input"
+                type="tel"
+                id="field-phone"
+                name="phone"
+                autocomplete="tel"
+                required
+                aria-required="true"
+                aria-describedby="error-phone"
+              />
+              <p class="lead-form__error" id="error-phone" role="alert"></p>
+            </div>
+
+            <div class="lead-form__row">
+              <span class="lead-form__label" id="inquiry-type-label">I want to <span aria-hidden="true">*</span></span>
+              <div class="lead-form__radio-group" role="radiogroup" aria-labelledby="inquiry-type-label" aria-describedby="error-inquiry_type">
+                <label class="lead-form__radio">
+                  <input type="radio" name="inquiry_type" value="buy" required aria-required="true" />
+                  Buy a home
+                </label>
+                <label class="lead-form__radio">
+                  <input type="radio" name="inquiry_type" value="sell" required aria-required="true" />
+                  Sell a home
+                </label>
+              </div>
+              <p class="lead-form__error" id="error-inquiry_type" role="alert"></p>
+            </div>
+
+            <div class="lead-form__row">
+              <label class="lead-form__label" for="field-property">Property of Interest <span class="lead-form__optional">(optional)</span></label>
+              <input
+                class="lead-form__input"
+                type="text"
+                id="field-property"
+                name="property_of_interest"
+                placeholder="Address, listing link, or neighborhood"
+                aria-describedby="error-property"
+              />
+              <p class="lead-form__error" id="error-property"></p>
+            </div>
+
+            <div class="lead-form__row">
+              <label class="lead-form__label" for="field-message">Message <span class="lead-form__optional">(optional)</span></label>
+              <textarea
+                class="lead-form__input lead-form__textarea"
+                id="field-message"
+                name="message"
+                rows="4"
+                aria-describedby="error-message"
+              ></textarea>
+              <p class="lead-form__error" id="error-message"></p>
+            </div>
+
+            <div class="lead-form__row lead-form__submit-row">
+              <button type="submit" class="btn btn--primary lead-form__submit" id="leadFormSubmit">
+                <span data-submit-label>Send Inquiry</span>
+              </button>
+            </div>
+
+            <!-- Real submission status, driven only by the actual fetch() response. Never pre-filled with a success message. -->
+            <div
+              class="lead-form__status"
+              id="leadFormStatus"
+              role="status"
+              aria-live="polite"
+              data-state="idle"
+            ></div>
+
+          </form>
+
+          <aside class="inquiry-info" aria-label="Direct contact details">
+            <div class="inquiry-info__card">
+              <span class="inquiry-info__label">Call or Text</span>
+              <a class="inquiry-info__value" href="tel:+13238256426">+1 (323) 825-6426</a>
+            </div>
+            <div class="inquiry-info__card">
+              <span class="inquiry-info__label">Email</span>
+              <a class="inquiry-info__value" href="mailto:adam@adamrapoport.com">adam@adamrapoport.com</a>
+            </div>
+            <div class="inquiry-info__card">
+              <span class="inquiry-info__label">Office</span>
+              <span class="inquiry-info__value">Franklin Ave, Los Angeles, CA 90046, United States</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__col">
+        <p>&copy; <span id="year"></span> Adam Rapoport Real Estate. All rights reserved.</p>
+        <p class="site-footer__note">This is a demo build. No information submitted here goes to a live brokerage system.</p>
+      </div>
+      <div class="site-footer__col site-footer__contact">
+        <p>Franklin Ave, Los Angeles, CA 90046, United States</p>
+        <p><a href="mailto:adam@adamrapoport.com">adam@adamrapoport.com</a></p>
+        <p><a href="tel:+13238256426">+1 (323) 825-6426</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nav.js" defer></script>
+  <script src="js/carousel.js" defer></script>
+  <script src="js/form.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

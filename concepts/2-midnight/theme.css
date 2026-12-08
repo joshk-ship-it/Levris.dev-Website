@@ -1,0 +1,324 @@
+/* ==========================================================================
+   Levris — Concept 2 "Midnight"
+   Near-black, violet light, glass panels, silver buttons, a horizon of light
+   under the hero. Loaded after styles.css; only overrides.
+   ========================================================================== */
+
+:root {
+  --paper: #050507;
+  --white: #08080c;
+  --card: rgba(255, 255, 255, .035);
+  --ink: #f2f1f7;            /* "ink" = foreground on this theme */
+  --text: #f2f1f7;
+  --text-muted: #9997a8;
+  --text-faint: #5d5b6b;
+  --line: rgba(255, 255, 255, .08);
+  --line-strong: rgba(255, 255, 255, .14);
+  --fill: #17161f;
+  --proof: #6e6c7d;
+
+  /* accent: violet */
+  --blue: #9d86ff;
+  --blue-2: #7c62ff;
+  --blue-soft: rgba(157, 134, 255, .12);
+  --blue-ink: #c7baff;
+
+  --violet-glow: rgba(124, 92, 255, .38);
+}
+
+::selection { background: #4b3ab0; color: #fff; }
+
+/* ---------- Type ---------- */
+
+.display {
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.06;
+  background: linear-gradient(100deg, #8d8b9c 0%, #f4f3fa 45%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.display--hero { font-size: clamp(2.8rem, 8vw, 6.6rem); }
+
+/* eyebrows become small glass chips */
+.eyebrow {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .08);
+  font: 500 13px/1 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #c9c7d6;
+}
+
+/* ---------- Nav ---------- */
+
+.nav.is-scrolled { background: rgba(5, 5, 7, .72); }
+.nav__links a { opacity: .7; }
+.nav__links a:hover { opacity: 1; color: #fff; }
+.skip { background: #fff; color: #000; }
+
+/* ---------- Buttons: silver ---------- */
+
+.btn--dark {
+  background: linear-gradient(180deg, #ffffff 0%, #d4d3de 100%);
+  color: #0a0a10;
+  box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgba(255, 255, 255, .2), 0 12px 34px -12px var(--violet-glow);
+}
+.btn--dark:hover { background: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .3), 0 14px 40px -10px rgba(124, 92, 255, .65); }
+.btn__dot { background: #0a0a10; }
+.btn__dot::after { background: var(--blue); }
+
+/* ---------- Hero: violet light + horizon ---------- */
+
+.hero { background: var(--paper); padding-bottom: 40px; }
+.hero__bg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 30% at 50% 0%, rgba(124, 92, 255, .16), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, var(--violet-glow), transparent 72%);
+}
+/* a huge circle whose top edge is the lit horizon */
+.hero__bg { --planet: 2600px; --horizon: 250px; }
+.hero__bg::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--horizon) - var(--planet));
+  width: var(--planet);
+  height: var(--planet);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #050507;
+  border-top: 1px solid rgba(214, 204, 255, .85);
+  box-shadow:
+    0 -2px 24px rgba(180, 160, 255, .55),
+    0 -40px 120px rgba(124, 92, 255, .35),
+    inset 0 40px 90px -30px rgba(124, 92, 255, .28);
+}
+.hero__inner .lead { color: #a9a7b8; }
+
+/* tool logos sit on the planet, in glass tiles */
+.proof { position: relative; padding-top: clamp(64px, 8vw, 96px); }
+.logos { gap: 12px; }
+.logos li {
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .08);
+  color: #b4b2c4;
+}
+.logos li:hover { color: #fff; border-color: rgba(255, 255, 255, .18); }
+
+/* ---------- Sections & glass panels ---------- */
+
+.niche,
+.final__card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015));
+  border: 1px solid rgba(255, 255, 255, .09);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 40px 80px -50px rgba(0, 0, 0, .9);
+}
+#services { background: radial-gradient(60% 40% at 50% 0%, rgba(124, 92, 255, .1), transparent 70%), var(--paper); }
+
+.niche__tag { border: 1px solid rgba(157, 134, 255, .25); }
+.mini { background: rgba(0, 0, 0, .35); border-color: rgba(255, 255, 255, .07); }
+.bubble--ai {
+  background: rgba(157, 134, 255, .14);
+  border: 1px solid rgba(157, 134, 255, .25);
+  color: #ece8ff;
+}
+.bubble--ai b { color: #0a0a10; }
+.bubble--in { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); }
+.mini-pill { background: rgba(255, 255, 255, .05); }
+.mini--rebook .mini-pill { border-color: rgba(157, 134, 255, .35); }
+
+.step::before { box-shadow: 0 0 12px 2px rgba(157, 134, 255, .6); }
+
+.ph {
+  background: rgba(255, 255, 255, .06);
+  outline-color: rgba(255, 255, 255, .35);
+}
+
+/* ---------- Booking: glow behind the card ---------- */
+
+.final {
+  position: relative;
+  background: radial-gradient(50% 45% at 50% 55%, rgba(124, 92, 255, .22), transparent 72%), var(--white);
+}
+.booking { background: rgba(0, 0, 0, .3); }
+.matrix i.is-node { box-shadow: 0 0 24px rgba(157, 134, 255, .7); }
+
+/* ---------- Footer ---------- */
+
+.footer { background: #000; }
+.footer__nav a { color: #a9a7b8; }
+
+@media (max-width: 680px) {
+  .hero__bg { --horizon: 220px; }
+  .logos { gap: 8px; }
+  .logos li { padding: 10px 13px; gap: 7px; font-size: 15px; border-radius: 12px; }
+  .logos svg { width: 18px; height: 18px; }
+}
+
+/* ==========================================================================
+   Flourishes
+   ========================================================================== */
+
+/* a streak of light glides along the horizon every few seconds */
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -70deg;
+}
+.hero__sweep {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(var(--horizon) - var(--planet));
+  width: var(--planet);
+  height: var(--planet);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 4px rgba(225, 215, 255, .95)) drop-shadow(0 0 16px rgba(124, 92, 255, .9));
+}
+.hero__sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from var(--sweep),
+    transparent 0deg,
+    rgba(180, 160, 255, 0) 1deg,
+    rgba(210, 195, 255, .85) 10deg,
+    #ffffff 11.4deg,
+    transparent 11.8deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation: horizon-sweep 7.5s cubic-bezier(.45, 0, .25, 1) 1.2s infinite;
+}
+@keyframes horizon-sweep {
+  0%        { --sweep: -70deg; opacity: 0; }
+  6%        { opacity: 1; }
+  62%       { opacity: 1; }
+  70%, 100% { --sweep: 62deg; opacity: 0; }
+}
+
+/* the violet light under the horizon breathes slowly */
+.hero__bg { animation: glow-breathe 8s ease-in-out infinite; }
+@keyframes glow-breathe {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .82; }
+}
+
+/* the headline catches a violet shimmer once on load, then settles gray -> white */
+.display--hero {
+  background-image: linear-gradient(100deg,
+    #8d8b9c 0%, #f4f3fa 18%, #ffffff 40%,
+    #d6c9ff 47%, #a48dff 50%, #d6c9ff 53%,
+    #ffffff 60%, #ffffff 100%);
+  background-size: 250% 100%;
+  background-position: 0% 0;
+}
+/* keep the hero's rise-in and add the shimmer (needs this specificity to beat the base rule) */
+.js .hero__inner > .display--hero {
+  animation:
+    rise .9s var(--ease) .06s both,
+    headline-shimmer 2.6s cubic-bezier(.3, .6, .2, 1) .5s both;
+}
+@keyframes headline-shimmer {
+  from { background-position: 100% 0; }
+  to   { background-position: 0% 0; }
+}
+
+/* glass cards light up at the edge nearest the mouse (midnight.js sets --gx / --gy) */
+.niche { position: relative; }
+.niche::before, .final__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--gx, -999px) var(--gy, -999px), rgba(200, 185, 255, .95), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.niche::after, .final__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--gx, -999px) var(--gy, -999px), rgba(124, 92, 255, .1), transparent 65%);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.niche:hover::before, .niche:hover::after,
+.final__card:hover::before, .final__card:hover::after { opacity: 1; }
+
+/* ---------- "Tools we build with": scrolling strip, left -> right (marquee.js) ---------- */
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee .marquee__track {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  gap: 0;
+  padding: 4px 0;
+}
+.marquee__track li { flex: none; margin-right: clamp(40px, 5vw, 72px); white-space: nowrap; }
+.marquee.is-ready .marquee__track { animation: marquee-right var(--marquee-dur, 30s) linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+/* Midnight: the logos are glass tiles, so they sit closer together */
+.marquee__track li { margin-right: 12px; }
+@media (max-width: 680px) { .marquee__track li { margin-right: 8px; } }
+
+/* ---------- Process: a pulse of light runs along the steps, each lights up as it passes ---------- */
+
+.steps { position: relative; }
+@media (min-width: 1081px) {
+  .steps::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 140px;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #d9cfff 70%, #fff);
+    box-shadow: 0 0 12px 1px rgba(157, 134, 255, .8);
+    animation: step-pulse 5s linear infinite;
+  }
+  .step::before { animation: step-flash 5s ease-out infinite; }
+  .step:nth-child(2)::before { animation-delay: 1s; }
+  .step:nth-child(3)::before { animation-delay: 2s; }
+  .step:nth-child(4)::before { animation-delay: 3s; }
+}
+@keyframes step-pulse {
+  0%   { left: -140px; opacity: 0; }
+  6%   { opacity: 1; }
+  80%  { opacity: 1; }
+  88%, 100% { left: 100%; opacity: 0; }
+}
+@keyframes step-flash {
+  0%, 2%    { background: var(--blue); box-shadow: 0 0 12px 2px rgba(157, 134, 255, .6); transform: scale(1); }
+  8%        { background: #fff; box-shadow: 0 0 22px 6px rgba(190, 170, 255, .95); transform: scale(1.5); }
+  24%, 100% { background: var(--blue); box-shadow: 0 0 12px 2px rgba(157, 134, 255, .6); transform: scale(1); }
+}

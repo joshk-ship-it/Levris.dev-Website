@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Levris — design concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Geist", system-ui, sans-serif; background: #f6f6f8; color: #0b0b0d; }
+    main { max-width: 1120px; margin: 0 auto; padding: 64px 24px; }
+    h1 { margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -.03em; }
+    .sub { margin: 10px 0 40px; color: #6b6c74; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    a.card { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e6e6ea; border-radius: 20px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+    a.card:hover { transform: translateY(-3px); box-shadow: 0 24px 50px -30px rgba(0,0,0,.35); }
+    .swatch { height: 200px; display: grid; place-items: center; text-align: center; padding: 20px; }
+    .swatch b { display: block; font-size: 30px; line-height: 1.05; font-weight: 500; letter-spacing: -.03em; }
+    .meta { padding: 18px 20px 22px; }
+    .meta h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.02em; }
+    .meta p { margin: 0; font-size: 14px; line-height: 1.5; color: #6b6c74; }
+    .tag { display: inline-block; margin-bottom: 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #8a8b93; }
+
+    .s-current { background: #fff; border-bottom: 1px solid #eee; }
+    .s-dawn { background: linear-gradient(180deg, #b5bdf0, #dccbef 50%, #fdd9bd); }
+    .s-dawn b { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 40px; color: #1b1630; }
+    .s-mid { background: radial-gradient(70% 55% at 50% 110%, rgba(124,92,255,.55), transparent 70%), #050507; }
+    .s-mid b { background: linear-gradient(100deg, #8d8b9c, #fff 55%); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 400; }
+    .s-switch { place-items: center start; text-align: left; padding: 28px; background: radial-gradient(60% 80% at 100% 100%, rgba(3,123,115,.23), transparent 70%), radial-gradient(50% 60% at 0% 0%, rgba(159,240,220,.65), transparent 70%), #edf4f2; }
+    .s-switch b { font-weight: 650; letter-spacing: -.05em; color: #0c1514; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Levris design concepts</h1>
+    <p class="sub">Same page and copy, four looks. Click one to open the full page. None of these are deployed.</p>
+    <div class="grid">
+      <a class="card" href="../site/index.html">
+        <div class="swatch s-current"><b>Automate the work<br>that slows you down</b></div>
+        <div class="meta"><span class="tag">Current · site/</span><h2>Monochrome</h2><p>Black on white, Geist type. What would go live today.</p></div>
+      </a>
+      <a class="card" href="1-dawn/index.html">
+        <div class="swatch s-dawn"><b>Automate the work<br>that slows you down</b></div>
+        <div class="meta"><span class="tag">Concept 1 · concepts/1-dawn</span><h2>Dawn</h2><p>Lavender-to-peach sky, italic serif headlines, frosted-glass cards, rose accents.</p></div>
+      </a>
+      <a class="card" href="2-midnight/index.html">
+        <div class="swatch s-mid"><b>Automate the work<br>that slows you down</b></div>
+        <div class="meta"><span class="tag">Concept 2 · concepts/2-midnight</span><h2>Midnight</h2><p>Near-black with violet light, a glowing horizon under the hero, glass panels, silver buttons.</p></div>
+      </a>
+      <a class="card" href="3-switch/index.html">
+        <div class="swatch s-switch"><b>Automate the work<br>that slows you down</b></div>
+        <div class="meta"><span class="tag">Concept 3 · concepts/3-switch</span><h2>Switch</h2><p>Built from the logo: teal and mint, a framed hero with bold left-aligned type, and a big lever that flips on. Clean white cards.</p></div>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

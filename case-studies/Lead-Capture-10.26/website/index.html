@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jordan Avery | Real Estate</title>
+  <meta name="description" content="Jordan Avery — licensed real estate professional serving Los Angeles County and San Bernardino County since 2018. Honest, transparent guidance for buyers and sellers." />
+  <!--
+    REDESIGN PASS — dark theme restyle against approved references:
+    references/design-refs/website-main-ref-1-agentvet-hero-cards.png
+    references/design-refs/website-main-ref-2-agentvet-landing.png
+    references/design-refs/website-main-ref-3-agentvet-stats.png
+    references/design-refs/website-inquiry-ref-codesync-contact.png
+    Color tokens sourced verbatim from references/design-tokens.md (v1, shared with CRM).
+    Structure/class names kept where reasonable; this is a restyle + content-correction
+    pass, not a rebuild. Form field set/payload shape is UNCHANGED — see js/form.js and
+    references/lead-schema.md.
+  -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Skip link for keyboard/screen-reader users -->
+  <a class="skip-link" href="#home">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__bar">
+      <a class="brand" href="#home">
+        Jordan Avery
+        <span class="brand__sub">Real Estate</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+        <span class="sr-only">Toggle navigation menu</span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul class="primary-nav__list">
+          <li><a href="#home" class="primary-nav__link" data-nav-link>Home</a></li>
+          <li><a href="#credentials" class="primary-nav__link" data-nav-link>Credentials</a></li>
+          <li><a href="#about" class="primary-nav__link" data-nav-link>About Me</a></li>
+          <li><a href="#testimonials" class="primary-nav__link" data-nav-link>Testimonials</a></li>
+          <li><a href="#inquiry" class="primary-nav__link primary-nav__link--cta" data-nav-link>Get In Touch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HOME ===================== -->
+    <section id="home" class="section hero" aria-labelledby="home-heading">
+      <div class="container hero__inner">
+        <p class="eyebrow">Licensed Real Estate Professional</p>
+        <h1 id="home-heading">Buying or selling in Los Angeles? <span class="text-gradient">Let's make your next move the easiest one yet.</span></h1>
+        <p class="hero__lede">
+          Jordan Avery helps buyers and sellers navigate the Los Angeles and San Bernardino
+          County markets with honesty, transparency, and a deep understanding of local trends —
+          treating every client like family, not a one-time transaction.
+        </p>
+
+        <ul class="pill-row" aria-label="Quick facts">
+          <li class="pill">Licensed Since 2018 · 8+ Years Experience</li>
+          <li class="pill">Los Angeles County</li>
+          <li class="pill">San Bernardino County</li>
+        </ul>
+
+        <div class="hero__actions">
+          <a href="#inquiry" class="btn btn--primary">Start an Inquiry</a>
+          <a href="#about" class="btn btn--ghost">Learn More About Jordan</a>
+        </div>
+
+        <div class="offer-grid">
+          <div class="offer-card">
+            <span class="pill pill--tag offer-card__tag">For Sellers</span>
+            <p class="offer-card__text">Get a complimentary seller consultation &amp; find out what your home is worth.</p>
+            <a href="#inquiry" class="offer-card__link">Start Your Seller Consultation <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="offer-card">
+            <span class="pill pill--tag offer-card__tag">For Buyers</span>
+            <p class="offer-card__text">Get a complimentary home buyer consultation &amp; learn about what properties are available.</p>
+            <a href="#inquiry" class="offer-card__link">Start Your Buyer Consultation <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CREDENTIALS ===================== -->
+    <section id="credentials" class="section section--alt" aria-labelledby="credentials-heading">
+      <div class="container">
+        <p class="eyebrow">Credentials</p>
+        <h2 id="credentials-heading">Why work with Jordan</h2>
+        <p class="section__lede">
+          What's below reflects only what's published and verifiable on Jordan Avery's own
+          website — no invented figures or awards.
+        </p>
+
+        <ul class="credential-grid" role="list">
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Experience</span>
+            <h3 class="credential-card__title">Years in the industry</h3>
+            <p class="credential-card__desc">Licensed since 2018, with a deep understanding of the real estate market and local trends.</p>
+          </li>
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Client Focus</span>
+            <h3 class="credential-card__title">Tailored to your needs</h3>
+            <p class="credential-card__desc">Takes the time to understand each client's unique situation and tailors service accordingly.</p>
+          </li>
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Inventory</span>
+            <h3 class="credential-card__title">Extensive property database</h3>
+            <p class="credential-card__desc">Access to a wide range of property options across Los Angeles County and San Bernardino County.</p>
+          </li>
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Expertise</span>
+            <h3 class="credential-card__title">Licensed &amp; knowledgeable</h3>
+            <p class="credential-card__desc">A licensed professional providing expert advice and support through the entire buying or selling process.</p>
+          </li>
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Integrity</span>
+            <h3 class="credential-card__title">Honesty &amp; transparency</h3>
+            <p class="credential-card__desc">Prioritizes honesty and transparency at every step, from first conversation to closing.</p>
+          </li>
+          <li class="credential-card">
+            <span class="pill pill--tag credential-card__tag">Reputation</span>
+            <h3 class="credential-card__title">Trusted by clients</h3>
+            <p class="credential-card__desc">A strong reputation built on integrity, professionalism, and client satisfaction.</p>
+          </li>
+        </ul>
+
+        <!--
+          NEEDS VERIFICATION: example.com does not publicly list formal designations,
+          certifications, named awards, or a brokerage affiliation beyond "licensed real
+          estate professional." Do not add any designation/award/brokerage name here unless
+          Jordan or the orchestrator supplies a verifiable source — flagged to orchestrator.
+        -->
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ME ===================== -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container about">
+        <div class="about__text">
+          <p class="eyebrow">About Me</p>
+          <h2 id="about-heading">Meet Jordan Avery</h2>
+          <span class="pill pill--tag about__badge">Licensed Since 2018 · 8+ Years Experience</span>
+
+          <p>
+            Back in 2018, when I first got licensed, I discovered something powerful: my passion
+            for actively listening to people and helping them solve their problems.
+          </p>
+          <p>
+            What started as a simple realization has grown into a much bigger mission.
+          </p>
+          <p>
+            My name is Jordan Avery, and I'm proud to say that I treat my clients like family.
+            What sets me apart from other agents in Los Angeles is my commitment to going above
+            and beyond in serving my clients.
+          </p>
+          <p>
+            I don't view any transaction as a one-time deal. Instead, I see every relationship as
+            the start of a lifelong journey dedicated to helping you achieve your real estate goals.
+          </p>
+          <p>
+            I look forward to the opportunity to work with you in the future.
+          </p>
+          <p class="about__signature">All the best,<br />Jordan Avery</p>
+
+          <p class="about__areas">
+            <strong>Areas served:</strong> Los Angeles County and San Bernardino County.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section id="testimonials" class="section section--alt" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <p class="eyebrow">Testimonials</p>
+        <h2 id="testimonials-heading">What clients are saying</h2>
+        <p class="section__lede">What past clients have to say about working with Jordan.</p>
+
+        <div class="marquee" data-marquee role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="marquee__controls">
+            <button type="button" class="marquee__toggle" data-marquee-toggle aria-pressed="false">
+              <span data-marquee-toggle-label>Pause animation</span>
+            </button>
+          </div>
+
+          <p class="sr-only" id="marquee-instructions">
+            Testimonials scroll automatically and loop. Hover or tab onto a card to slow the
+            scrolling and highlight it, or use the pause button to stop it completely.
+          </p>
+
+          <div class="marquee__viewport" data-marquee-viewport aria-describedby="marquee-instructions">
+            <ul class="marquee__track" data-marquee-track>
+
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Sarah Mitchell">
+                  <p class="testimonial-card__quote">&ldquo;Jordan made selling our home completely stress-free. Great communication from the first call to closing day, and we got more than asking. Highly recommend!&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Sarah Mitchell</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from David Chen">
+                  <p class="testimonial-card__quote">&ldquo;As first-time buyers we had a hundred questions, and Jordan patiently answered every one. We found the perfect place in under two months.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; David Chen</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Maria Gonzalez">
+                  <p class="testimonial-card__quote">&ldquo;Professional, responsive, and genuinely cares about his clients. Jordan negotiated a fantastic deal for us and kept us informed every step of the way.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Maria Gonzalez</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from James Patterson">
+                  <p class="testimonial-card__quote">&ldquo;Jordan knows the local market inside and out. His pricing advice was spot on and our house sold in just one week.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; James Patterson</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Emily Rodriguez">
+                  <p class="testimonial-card__quote">&ldquo;We had been outbid several times with another agent. Jordan put together a strong strategy and got our offer accepted. Couldn't be happier!&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Emily Rodriguez</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Michael Thompson">
+                  <p class="testimonial-card__quote">&ldquo;Quick to respond, easy to work with, and very knowledgeable. Five stars all around.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Michael Thompson</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Ashley Nguyen">
+                  <p class="testimonial-card__quote">&ldquo;Smooth transaction from start to finish. Jordan handled everything and made the whole process feel easy.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Ashley Nguyen</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Robert Williams">
+                  <p class="testimonial-card__quote">&ldquo;Jordan walked us through every step of the paperwork and made a stressful process feel manageable. Would absolutely work with him again.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Robert Williams</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide">
+                <blockquote class="testimonial-card" tabindex="0" aria-label="Testimonial from Jessica Park">
+                  <p class="testimonial-card__quote">&ldquo;Honest, transparent, and always available. Jordan treated us like family throughout the entire purchase.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Jessica Park</footer>
+                </blockquote>
+              </li>
+
+              <!-- Duplicate set for a seamless marquee loop. Hidden from assistive tech and
+                   keyboard tab order. -->
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Jordan made selling our home completely stress-free. Great communication from the first call to closing day, and we got more than asking. Highly recommend!&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Sarah Mitchell</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;As first-time buyers we had a hundred questions, and Jordan patiently answered every one. We found the perfect place in under two months.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; David Chen</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Professional, responsive, and genuinely cares about his clients. Jordan negotiated a fantastic deal for us and kept us informed every step of the way.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Maria Gonzalez</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Jordan knows the local market inside and out. His pricing advice was spot on and our house sold in just one week.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; James Patterson</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;We had been outbid several times with another agent. Jordan put together a strong strategy and got our offer accepted. Couldn't be happier!&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Emily Rodriguez</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Quick to respond, easy to work with, and very knowledgeable. Five stars all around.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Michael Thompson</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Smooth transaction from start to finish. Jordan handled everything and made the whole process feel easy.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Ashley Nguyen</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Jordan walked us through every step of the paperwork and made a stressful process feel manageable. Would absolutely work with him again.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Robert Williams</footer>
+                </blockquote>
+              </li>
+              <li class="marquee__slide" aria-hidden="true">
+                <blockquote class="testimonial-card" tabindex="-1">
+                  <p class="testimonial-card__quote">&ldquo;Honest, transparent, and always available. Jordan treated us like family throughout the entire purchase.&rdquo;</p>
+                  <footer class="testimonial-card__author">&mdash; Jessica Park</footer>
+                </blockquote>
+              </li>
+
+
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LEAD INQUIRY ===================== -->
+    <section id="inquiry" class="section section--inquiry" aria-labelledby="inquiry-heading">
+      <div class="container inquiry">
+        <div class="inquiry__intro">
+          <p class="eyebrow">Get In Touch</p>
+          <h2 id="inquiry-heading">Let's talk</h2>
+          <p class="section__lede">
+            Tell Jordan a bit about what you're looking for — buying, selling, or just exploring
+            options — and you'll hear back as soon as possible.
+          </p>
+        </div>
+
+        <div class="inquiry__grid">
+          <form class="lead-form" id="leadForm" novalidate>
+
+            <div class="lead-form__row">
+              <label class="lead-form__label" for="field-name">Full Name <span aria-hidden="true">*</span></label>
+              <input
+                class="lead-form__input"
+                type="text"
+                id="field-name"
+                name="name"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="error-name"
+              />
+              <p class="lead-form__error" id="error-name" role="alert"></p>
+            </div>
+
+            <div class="lead-form__row">
+              <label class="lead-form__label" for="field-email">Email <span aria-hidden="true">*</span></label>
+              <input
+                class="lead-form__input"
+                type="email"
+                id="field-email"
+                name="email"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="error-email"
+              />
+              <p class="lead-form__error" id="error-email" role="alert"></p>
+            </div>
+
+            <div class="lead-form__row">
+              <label class="lead-form__label" for="field-phone">Phone <span aria-hidden="true">*</span></label>
+              <input
+                class="lead-form__input"
+                type="tel"
+                id="field-phone"
+                name="phone"
+                autocomplete="tel"
+                required
+                aria-required="true"
+                aria-describedby="error-phone"
+              />
+              <p class="lead-form__error" id="error-phone" role="alert"></p>
+            </div>
+
+            <div class="lead-form__row">
+              <span class="lead-form__label" id="inquiry-type-label">I want to <span aria-hidden="true">*</span></span>
+              <div class="lead-form__radio-group" role="radiogroup" aria-labelledby="inquiry-type-label" aria-describedby="error-inquiry_type">
+                <label class="lead-form__radio">
+                  <input type="radio" name="inquiry_type" value="buy" required aria-required="true" />
+                  Buy a home
+                </label>
+                <label class="lead-form__radio">
+                  <input type="radio" name="inquiry_type" value="sell" required aria-required="true" />
+                  Sell a home
+                </label>
+              </div>
+              <p class="lead-form__error" id="error-inquiry_type" role="alert"></p>
+            </div>
+
+            <div class="lead-form__row">
+              <label class="lead-form__label" for="field-property">Property of Interest <span class="lead-form__optional">(optional)</span></label>
+              <input
+                class="lead-form__input"
+                type="text"
+                id="field-property"
+                name="property_of_interest"
+                placeholder="Address, listing link, or neighborhood"
+                aria-describedby="error-property"
+              />
+              <p class="lead-form__error" id="error-property"></p>
+            </div>
+
+            <div class="lead-form__row">
+              <label class="lead-form__label" for="field-message">Message <span class="lead-form__optional">(optional)</span></label>
+              <textarea
+                class="lead-form__input lead-form__textarea"
+                id="field-message"
+                name="message"
+                rows="4"
+                aria-describedby="error-message"
+              ></textarea>
+              <p class="lead-form__error" id="error-message"></p>
+            </div>
+
+            <div class="lead-form__row lead-form__submit-row">
+              <button type="submit" class="btn btn--primary lead-form__submit" id="leadFormSubmit">
+                <span data-submit-label>Send Inquiry</span>
+              </button>
+            </div>
+
+            <!-- Real submission status, driven only by the actual fetch() response. Never pre-filled with a success message. -->
+            <div
+              class="lead-form__status"
+              id="leadFormStatus"
+              role="status"
+              aria-live="polite"
+              data-state="idle"
+            ></div>
+
+          </form>
+
+          <aside class="inquiry-info" aria-label="Direct contact details">
+            <div class="inquiry-info__card">
+              <span class="inquiry-info__label">Call or Text</span>
+              <a class="inquiry-info__value" href="tel:+15550123456">+1 (555) 012-3456</a>
+            </div>
+            <div class="inquiry-info__card">
+              <span class="inquiry-info__label">Email</span>
+              <a class="inquiry-info__value" href="mailto:jordan@example.com">jordan@example.com</a>
+            </div>
+            <div class="inquiry-info__card">
+              <span class="inquiry-info__label">Office</span>
+              <span class="inquiry-info__value">123 Main Street, Los Angeles, CA 90000</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__col">
+        <p>&copy; <span id="year"></span> Jordan Avery Real Estate. All rights reserved.</p>
+        <p class="site-footer__note">This is a demo build. No information submitted here goes to a live brokerage system.</p>
+      </div>
+      <div class="site-footer__col site-footer__contact">
+        <p>123 Main Street, Los Angeles, CA 90000</p>
+        <p><a href="mailto:jordan@example.com">jordan@example.com</a></p>
+        <p><a href="tel:+15550123456">+1 (555) 012-3456</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/nav.js" defer></script>
+  <script src="js/carousel.js" defer></script>
+  <script src="js/form.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

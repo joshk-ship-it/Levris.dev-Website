@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Levris — Automation for personal training studios and med spas</title>
+  <meta name="description" content="Levris builds automation systems for personal training studios and med spas: rebooking, reactivation, memberships, and fewer no-shows.">
+  <meta name="theme-color" content="#050507">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://levris.dev/">
+  <meta property="og:title" content="Levris — Automation for personal training studios and med spas">
+  <meta property="og:description" content="Automation systems that bring clients back, fill empty slots, and cut the admin work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Concept 2 "Midnight": black + violet glow. Only theme.css differs from site/. -->
+  <link rel="stylesheet" href="theme.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="main.js" defer></script>
+  <script src="marquee.js" defer></script>
+  <script src="midnight.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="Levris home">
+        <svg class="brand__mark" viewBox="83 83 692 585" aria-hidden="true">
+          <defs>
+            <mask id="lv-gap" maskUnits="userSpaceOnUse" x="83" y="83" width="692" height="585">
+              <rect x="83" y="83" width="692" height="585" fill="#fff"/>
+              <line x1="389" y1="469" x2="713" y2="145" stroke="#000" stroke-width="176" stroke-linecap="round"/>
+            </mask>
+            <mask id="lv-hole" maskUnits="userSpaceOnUse" x="83" y="83" width="692" height="585">
+              <rect x="83" y="83" width="692" height="585" fill="#fff"/>
+              <circle cx="389" cy="469" r="32" fill="#000"/>
+            </mask>
+          </defs>
+          <path d="M152 565a237 237 0 0 1 474 0z" fill="currentColor" mask="url(#lv-gap)"/>
+          <rect x="83" y="584" width="612" height="84" rx="19" fill="currentColor"/>
+          <line x1="389" y1="469" x2="713" y2="145" stroke="#037b73" stroke-width="122" stroke-linecap="round" mask="url(#lv-hole)"/>
+        </svg>
+        <span>levris</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="btn btn--dark btn--sm nav__cta" data-book href="#book"><span class="btn__dot" aria-hidden="true"></span>Book a call</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true"><span class="hero__sweep"></span></div>
+      <div class="wrap hero__inner">
+        <p class="eyebrow">Automation for personal training studios &amp; med spas</p>
+        <h1 class="display display--hero">
+          <span class="display__muted">Automate the work</span>
+          <span>that slows you down</span>
+        </h1>
+        <p class="lead">Levris builds automation systems that bring clients back, fill empty slots, and take the repetitive admin off your team's plate.</p>
+        <a class="btn btn--dark btn--lg" data-book href="#book">
+          <span class="btn__dot" aria-hidden="true"></span>Book a discovery call
+        </a>
+      </div>
+
+      <div class="wrap proof">
+        <p class="eyebrow">Tools we build with</p>
+        <div class="marquee" data-marquee>
+        <ul class="logos marquee__track">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>
+            <span>Claude</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></svg>
+            <span>n8n</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.38 3.498c-.27 0-.511.19-.566.465L9.85 18.986a.578.578 0 0 0 .453.678l4.095.826a.58.58 0 0 0 .682-.455l2.963-15.021a.578.578 0 0 0-.453-.678l-4.096-.826a.589.589 0 0 0-.113-.012zm-5.876.098a.576.576 0 0 0-.516.318L.062 17.697a.575.575 0 0 0 .256.774l3.733 1.877a.578.578 0 0 0 .775-.258l6.926-13.781a.577.577 0 0 0-.256-.776L7.762 3.658a.571.571 0 0 0-.258-.062zm11.74.115a.576.576 0 0 0-.576.576v15.426c0 .318.258.578.576.578h4.178a.58.58 0 0 0 .578-.578V4.287a.578.578 0 0 0-.578-.576Z"/></svg>
+            <span>Make</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.5 9h4v3h-4v-3Zm5 0h4v3h-4v-3Zm-5 4h4v3h-4v-3Zm5 0h4v3h-4v-3Z"/></svg>
+            <span>Google Sheets</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2ZM5 9v10h14V9H5Zm2 2h3v3H7v-3Z"/></svg>
+            <span>Calendly</span>
+          </li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof: recent builds, directly under the hero -->
+    <section class="section section--white" id="work">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Recent work</p>
+          <h2 class="display display--sm">Real systems, built and tested end to end.</h2>
+
+          <ol class="wins">
+            <li><span class="wins__n">1</span><span class="wins__t">Lead capture website + custom CRM for a real estate agent</span></li>
+            <li><span class="wins__n">2</span><span class="wins__t">Lead scraper that finds, qualifies and de-dupes local businesses into Google Sheets</span></li>
+            <li><span class="wins__n">3</span><span class="wins__t">Proposal generator that turns a sales call into a finished proposal PDF</span></li>
+          </ol>
+
+          <blockquote class="quote">
+            <p><span class="ph">Client quote, one or two sentences, once they've written it.</span></p>
+            <footer><span class="ph">Name, role</span></footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services: the two niches -->
+    <section class="section section--paper" id="services">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Who we work with</p>
+          <h2 class="display display--md">
+            <span>Built for businesses</span>
+            <span class="display__accent">that run on repeat clients</span>
+          </h2>
+          <p class="lead">We focus on two industries where growth comes from keeping clients booked and coming back, not only from finding new ones.</p>
+        </header>
+
+        <div class="niches">
+          <!-- Med spas -->
+          <article class="niche reveal">
+            <span class="niche__tag">Med spas</span>
+            <h3>Bring patients back, not just in.</h3>
+            <p class="niche__lead">Repeat patients are worth several times a one-time visitor. Growth now comes from bringing patients back.</p>
+
+            <div class="mini mini--rebook" aria-hidden="true">
+              <span class="bubble bubble--ai"><b>Auto</b>Hi! It's been 6 weeks since your last treatment. Want me to hold Thursday at 3pm for you?</span>
+              <span class="bubble bubble--in">Yes please!</span>
+              <span class="mini-pill"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg>Rebooked</span>
+            </div>
+
+            <ol class="offers">
+              <li>
+                <span class="offers__num">01</span>
+                <div>
+                  <h4>Rebooking &amp; reactivation</h4>
+                  <p>Reminders timed to each treatment, plus outreach that brings lapsed patients back.</p>
+                </div>
+              </li>
+              <li>
+                <span class="offers__num">02</span>
+                <div>
+                  <h4>Membership conversion</h4>
+                  <p>Follow-ups at the right moment after a visit that turn one-time patients into members.</p>
+                </div>
+              </li>
+              <li>
+                <span class="offers__num">03</span>
+                <div>
+                  <h4>No-show reduction + waitlist</h4>
+                  <p>Confirmations and reminders that cut no-shows, and a waitlist that fills cancelled slots.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <!-- Personal training studios -->
+          <article class="niche reveal">
+            <span class="niche__tag">Personal training studios</span>
+            <h3><span class="ph">Headline for studios</span></h3>
+            <p class="niche__lead"><span class="ph">One line on what matters most for a studio's growth.</span></p>
+
+            <div class="mini mini--pending" aria-hidden="true">
+              <span class="ph">Visual added once the studio offers are confirmed</span>
+            </div>
+
+            <ol class="offers">
+              <li>
+                <span class="offers__num">01</span>
+                <div>
+                  <h4><span class="ph">Offer 1</span></h4>
+                  <p><span class="ph">From your offer sheet</span></p>
+                </div>
+              </li>
+              <li>
+                <span class="offers__num">02</span>
+                <div>
+                  <h4><span class="ph">Offer 2</span></h4>
+                  <p><span class="ph">From your offer sheet</span></p>
+                </div>
+              </li>
+              <li>
+                <span class="offers__num">03</span>
+                <div>
+                  <h4><span class="ph">Offer 3</span></h4>
+                  <p><span class="ph">From your offer sheet</span></p>
+                </div>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <a class="link-arrow" data-book href="#book">See what this could look like for you
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section section--white" id="process">
+      <div class="wrap">
+        <header class="section__head section__head--split reveal">
+          <div>
+            <p class="eyebrow">Process</p>
+            <h2 class="display display--md">
+              <span>From first call</span>
+              <span class="display__accent">to a running system</span>
+            </h2>
+          </div>
+          <p class="lead">A simple, structured process. You always know what is being built, why, and what comes next.</p>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Discovery call</h3>
+            <p>A 30-minute conversation to understand how your business runs and where time is being lost.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Automation plan</h3>
+            <p>A clear proposal of which automations make sense in your business.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Build &amp; test</h3>
+            <p>We build inside your tools and test against real scenarios before anything goes live.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Launch &amp; handoff</h3>
+            <p>Your team gets documentation and a video walkthrough, with support as your needs change.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section--paper" id="about">
+      <div class="wrap about">
+        <div class="about__intro reveal">
+          <p class="eyebrow">About Levris</p>
+          <h2 class="display display--sm">
+            <span>A focused automation partner.</span>
+          </h2>
+          <p class="body">Levris helps businesses replace manual, repetitive work with reliable systems. We don't sell a platform or lock you into one. We look at how your business runs today, find the processes costing you the most time, and build automations that fit around your team.</p>
+        </div>
+        <ul class="principles reveal">
+          <li>
+            <span class="principles__idx">/01</span>
+            <div>
+              <h3>Built in your stack</h3>
+              <p>Automations run in tools you own and control, not a black box.</p>
+            </div>
+          </li>
+          <li>
+            <span class="principles__idx">/02</span>
+            <div>
+              <h3>Documented, not mysterious</h3>
+              <p>Plain-language documentation so your team knows what runs and why.</p>
+            </div>
+          </li>
+          <li>
+            <span class="principles__idx">/03</span>
+            <div>
+              <h3>Biggest bottleneck first</h3>
+              <p>We start with the process costing you the most time, then build from there.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Booking: Calendly calendar embedded on the page -->
+    <section class="final" id="book">
+      <div class="wrap">
+        <div class="final__card reveal">
+          <div class="final__copy">
+            <p class="eyebrow">Discovery call &middot; 30 minutes</p>
+            <h2 class="display display--md">
+              <span>Find out what to</span>
+              <span class="display__accent">automate first</span>
+            </h2>
+            <p class="lead">Pick a time that works for you. We'll look at how your business runs today and point out the biggest opportunities, whether or not we end up working together.</p>
+            <ul class="agenda">
+              <li>How clients book, rebook, and drop off today</li>
+              <li>Where your team loses the most time</li>
+              <li>The first system worth automating</li>
+            </ul>
+            <a class="btn btn--dark btn--lg final__cta" data-booking-direct href="#book">
+              <span class="btn__dot" aria-hidden="true"></span>Book a discovery call
+            </a>
+          </div>
+
+          <div class="final__cal">
+            <div class="booking" data-booking>
+              <div class="booking__placeholder">
+                <div class="matrix" data-matrix aria-hidden="true"></div>
+                <p>Your calendar appears here once Calendly is connected.</p>
+              </div>
+            </div>
+            <p class="booking__fallback" data-booking-fallback hidden>
+              Calendar not loading? <a data-booking-direct href="#book" target="_blank" rel="noopener">Open it in a new tab</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div>
+        <a class="brand brand--light" href="#top" aria-label="Levris home">
+          <svg class="brand__mark" viewBox="83 83 692 585" aria-hidden="true">
+            <defs>
+              <mask id="lv-gap-f" maskUnits="userSpaceOnUse" x="83" y="83" width="692" height="585">
+                <rect x="83" y="83" width="692" height="585" fill="#fff"/>
+                <line x1="389" y1="469" x2="713" y2="145" stroke="#000" stroke-width="176" stroke-linecap="round"/>
+              </mask>
+              <mask id="lv-hole-f" maskUnits="userSpaceOnUse" x="83" y="83" width="692" height="585">
+                <rect x="83" y="83" width="692" height="585" fill="#fff"/>
+                <circle cx="389" cy="469" r="32" fill="#000"/>
+              </mask>
+            </defs>
+            <path d="M152 565a237 237 0 0 1 474 0z" fill="currentColor" mask="url(#lv-gap-f)"/>
+            <rect x="83" y="584" width="612" height="84" rx="19" fill="currentColor"/>
+            <line x1="389" y1="469" x2="713" y2="145" stroke="#037b73" stroke-width="122" stroke-linecap="round" mask="url(#lv-hole-f)"/>
+          </svg>
+          <span>levris</span>
+        </a>
+        <p class="footer__tag">Automation for personal training studios and med spas.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a data-book href="#book">Book a call</a>
+      </nav>
+    </div>
+    <div class="wrap footer__base">
+      <span>&copy; <span data-year>2026</span> Levris</span>
+      <span>levris.dev</span>
+    </div>
+  </footer>
+</body>
+</html>

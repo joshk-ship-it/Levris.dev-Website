@@ -1,0 +1,94 @@
+# YOUR agency info. Filled in once, reused in every proposal.
+# Anything a single client needs to differ on can be overridden in that client's client_data.json.
+# Fields still holding "Your Agency" / "Your Name" are flagged by validate_client_data.py.
+
+agency:
+  name: "Levris.dev"
+  logo_path: ""            # optional, e.g. config/logo.png (relative to project root). Blank = text wordmark.
+  website: "levris.dev"
+  booking_link: ""         # e.g. https://cal.com/you/kickoff (shown on the last page)
+
+# Everyone shown under "Prepared by" on the cover and in the sign-off. The proposal speaks as "we".
+team: ["Josh K.", "Bishop C."]
+
+# Default look. Each client_data.json can override it with its own "theme" to match the client and the build.
+theme:
+  font: "Manrope"          # any Google Font family name
+  accent: "#D9612B"        # brand colour for blocks, numbers and rules (auto-darkened for readability)
+  bg: "#F7F0DF"            # page cream. Keep it in the cream family.
+
+contact:
+  name: "Josh K."
+  title: ""                # e.g. "Founder" (shown after your name on the last page)
+  email: ""
+  phone: ""
+
+proposal:
+  number_prefix: "LV"    # Proposal number = PREFIX-YYYYMMDD-CLIENTINITIALS unless the client data sets one
+  validity_days: 14        # "Valid until" / "Sign by" = proposal date + this
+  kickoff_offset_days: 3   # Kickoff date = sign-by date + this
+  currency_symbol: "$"
+  weeks_per_month: 4.33
+
+roi:
+  # Share of the client's current monthly loss we claim to win back. Keep it conservative.
+  recovery_rate: 0.6
+
+about:
+  # From config/upwork_profile.md. Only real projects and real reviews here.
+  bio: >-
+    Levris.dev is Josh K. and Bishop C. We build automations with Claude Code, n8n and Make, plus whatever
+    you already use. If a tool has an API or webhook, we can connect it. Everything below runs our own business,
+    so we've already dealt with what breaks in production: bad data, messy inputs and workflows that fail at 2am.
+  case_studies:
+    - client: "Lead engine · n8n"
+      result: "Scrapes, verifies and emails leads with zero manual work. 61 emailed so far."
+      metric: "219 leads"
+    - client: "Proposal generator · Claude Code"
+      result: "Turns a sales call into a finished, branded proposal PDF."
+      metric: "< 2 min"
+    - client: "Analytics dashboard"
+      result: "Pulls stock metrics and scores them automatically, no spreadsheets."
+      metric: "Auto-scored"
+  testimonials: []
+    # Add real client reviews here once you have Upwork work history.
+    # - quote: "..."
+    #   name: "..."
+    #   role: "..."
+    # - quote: "We stopped losing night calls in week one."
+    #   name: "Jordan Lee"
+    #   role: "Owner, Lee Mechanical"
+
+defaults:
+  timeline:
+    - { label: "Week 1",    text: "Kickoff and system access" }
+    - { label: "Weeks 2–3", text: "Build the workflows" }
+    - { label: "Week 4",    text: "Test with real data" }
+    - { label: "Week 5",    text: "Launch and train your team" }
+    - { label: "Monthly",   text: "Tune and report results" }
+  included:
+    - "Design, build and testing of every workflow listed in this proposal"
+    - "Connecting the tools named in this proposal"
+    - "Team training session and written handover guide"
+    - "Monitoring, fixes and tuning while the monthly plan is active"
+  not_included:
+    - "New software licences or usage fees (AI, phone, SMS), billed at cost"
+    - "Workflows not described in this proposal"
+    - "Data clean-up or migration from old systems"
+    - "Changes after sign-off, which are quoted separately"
+  client_responsibilities:
+    - "Admin access to the tools we connect, within 3 business days of signing"
+    - "One point of contact who can approve decisions"
+    - "Feedback on test builds within 5 business days"
+  payment_terms: >-
+    50% of the setup fee is due at signing and 50% at launch. Monthly billing starts at launch,
+    and you can cancel with 30 days' notice.
+  guarantee: >-
+    If the agreed workflows aren't live and working within 30 days of launch, we keep working
+    at no extra cost until they are, and your monthly fee is paused until then.
+  ai_terms:
+    - "Your data stays yours. It is never sold or used to train AI models."
+    - "We use established AI providers (such as Anthropic and OpenAI) under business terms that exclude training on your data."
+    - "AI outputs that reach your customers are tested before launch and monitored afterwards."
+    - "You own the workflows we build for you. We keep our general methods and templates."
+    - "Our liability is capped at the fees paid under this proposal."

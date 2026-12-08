@@ -1,0 +1,42 @@
+# Secrets
+.env
+credentials.json
+token.json
+
+# Intermediates (always regenerated)
+.tmp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# --- secrets & local-only files (added before GitHub upload) ---
+.env
+.env.*
+*.env
+!.env.example
+!.env.sample
+.env*.local
+credentials*.json
+token*.json
+client_secret*.json
+*service*account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+.tmp/
+node_modules/
+.next/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini

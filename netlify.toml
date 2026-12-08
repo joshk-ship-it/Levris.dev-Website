@@ -1,0 +1,5 @@
+# Netlify configuration — static site, no build step.
+# Security headers live in site/_headers so they also apply to API deploys
+# (execution/deploy_netlify.mjs), which upload site/ directly.
+[build]
+  publish = "site"

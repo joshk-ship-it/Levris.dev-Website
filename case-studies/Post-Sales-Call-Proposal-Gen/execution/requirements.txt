@@ -1,0 +1,5 @@
+jinja2>=3.1
+pyyaml>=6.0
+jsonschema>=4.20
+playwright>=1.45
+# After installing: py -m playwright install chromium

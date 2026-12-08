@@ -1,0 +1,69 @@
+{
+  "client": {
+    "company": "Halverson Plumbing & Heating",
+    "contact_name": "Dana Halverson",
+    "contact_title": "Owner",
+    "contact_email": "dana@halversonplumbing.example",
+    "industry": "Residential plumbing and heating",
+    "team_size": "14 technicians, 2 office staff"
+  },
+  "call": { "date": "2026-11-06", "attendees": ["Dana Halverson", "Marcus (office manager)"] },
+  "proposal_date": "2026-11-08",
+  "headline": "Answer every call. Quote every job. No new hires.",
+  "headline_highlight": "Quote every job.",
+  "subheadline": "A five-week build that turns missed after-hours calls into booked jobs and gives your office 11 hours a week back.",
+  "executive_summary": [
+    "Halverson has more demand than it can catch. About 22 calls a week land after 6pm and go to voicemail, and most of those customers book whoever answers first.",
+    "We’ll put three automations in place: an AI receptionist that answers and books after hours, quote drafts generated from your price book, and automatic review and rebooking texts.",
+    "On conservative numbers, that wins back about $53,000 a year, and the setup fee pays for itself in under two months."
+  ],
+  "outcomes": [
+    { "value": "22", "label": "after-hours calls a week answered and booked" },
+    { "value": "11 hrs", "label": "of office time back every week" },
+    { "value": "Same day", "label": "quotes, instead of two to three days" }
+  ],
+  "current_state": {
+    "summary": "Halverson runs 14 technicians and a two-person office. Demand is strong. The losses happen after 6pm, when calls go to voicemail, and in the office, where every quote is typed up by hand from a tech’s notes.",
+    "quote": { "text": "We lose the 9pm burst-pipe calls to whoever picks up first. By morning they’ve already booked someone else.", "speaker": "Dana Halverson" },
+    "stats": [
+      { "value": "22", "label": "after-hours calls a week that go to voicemail" },
+      { "value": "11 hrs", "label": "a week spent writing quotes by hand" },
+      { "value": "$480", "label": "average ticket for an emergency call-out" }
+    ],
+    "tools": ["ServiceTitan", "Google Business Profile", "RingCentral"]
+  },
+  "cost_items": [
+    { "label": "Missed after-hours calls", "type": "missed_revenue", "count_per_week": 22, "count_label": "calls",
+      "conversion_rate": 0.12, "conversion_label": "that would book", "value": 480 },
+    { "label": "Quoting by hand", "type": "hours", "hours_per_week": 11, "hourly_cost": 40 }
+  ],
+  "workflows": [
+    { "name": "After-hours receptionist",
+      "when": "A call comes in after 6pm, or the office line is busy.",
+      "what_happens": "An AI voice agent answers as Halverson, works out how urgent the job is, books the slot in ServiceTitan and texts the on-call tech.",
+      "result": "About 22 calls a week answered instead of sent to voicemail." },
+    { "name": "Quote drafts in minutes",
+      "when": "A tech finishes a site visit and sends photos and a voice note.",
+      "what_happens": "A line-item quote is drafted from your price book and sent to the office for one-click approval.",
+      "result": "Quotes go out the same day, and the office gets 11 hours a week back." },
+    { "name": "Reviews and rebooking",
+      "when": "A job is marked complete in ServiceTitan.",
+      "what_happens": "The customer gets a text asking for a Google review, then a service reminder 11 months later.",
+      "result": "More five-star reviews and more repeat work, with no one chasing it." }
+  ],
+  "options": [
+    { "name": "Starter", "setup_fee": 2400, "monthly_fee": 450,
+      "includes": ["After-hours receptionist", "ServiceTitan booking", "Monthly call report"] },
+    { "name": "Growth", "setup_fee": 4800, "monthly_fee": 850, "recommended": true,
+      "includes": ["Everything in Starter", "Quote drafts from your price book", "Reviews and rebooking texts", "Monthly tuning call"] },
+    { "name": "Scale", "setup_fee": 8500, "monthly_fee": 1400,
+      "includes": ["Everything in Growth", "Dispatch routing by tech location", "Priority support, 4-hour response"] }
+  ],
+  "urgency_note": "so you’re live before the January freeze-up calls",
+  "internal": {
+    "decision_makers": ["Dana Halverson (signs)", "Marcus, office manager (day-to-day contact)"],
+    "budget_signals": "Mentioned paying an answering service $600/mo last year and cancelling it.",
+    "objections": ["Worried the AI will sound robotic to older customers"],
+    "review_notes": []
+  }
+}

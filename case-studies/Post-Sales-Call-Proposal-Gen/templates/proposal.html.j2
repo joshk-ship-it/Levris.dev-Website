@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal for {{ client.company }} | {{ agency.name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ theme.font_param }}:wght@400;500;600;700&display=swap">
+<style>{{ css | safe }}</style>
+<style>:root{ {% for k, v in theme.tokens.items() %}{{ k }}:{{ v | safe }};{% endfor %} }</style>
+</head>
+<body>
+
+{%- macro brand() -%}
+<span class="brand">{% if agency.logo_uri %}<img src="{{ agency.logo_uri }}" alt="{{ agency.name }}">{% else %}{{ agency.name }}{% endif %}</span>
+{%- endmacro %}
+
+{%- macro runhead() -%}
+<header class="runhead">{{ brand() }}<span>{{ client.company }} · Proposal {{ proposal.number }}</span></header>
+{%- endmacro %}
+
+{%- macro foot() -%}
+<footer class="foot"><span class="num pageno"></span></footer>
+{%- endmacro %}
+
+{%- macro sec(key, title) -%}
+<div class="sec"><span class="sec-no num">{{ "%02d" | format(sec_no[key]) }}</span><h2>{{ title }}</h2></div>
+{%- endmacro %}
+
+{# ======================= COVER ======================= #}
+<section class="sheet cover"><div class="pg">
+  <header class="cv-top">{{ brand() }}<span>Proposal {{ proposal.number }}</span></header>
+  {# Build list fills the space above the headline (Josh, 2026-11-08: smaller headline left a big gap) #}
+  <div class="cv-inside">
+    <p class="label">What we’ll build for you</p>
+    <ol>{% for w in workflow_pages | sum(start=[]) %}<li><b class="num">{{ "%02d" % loop.index }}</b><span>{{ w.name }}</span></li>{% endfor %}</ol>
+  </div>
+  <div class="cv-main">
+    <p class="label">AI automation proposal · {{ client.company }}</p>
+    <h1 class="cv-title">{{ headline.before }}{% if headline.hi %}<em>{{ headline.hi }}</em>{% endif %}{{ headline.after }}</h1>
+    {% if subheadline %}<p class="cv-sub">{{ subheadline }}</p>{% endif %}
+  </div>
+  <dl class="cv-facts">
+    <div><dt>Prepared for</dt><dd>
+      {% if client.logo_uri %}<img class="client-logo" src="{{ client.logo_uri }}" alt="{{ client.company }}">{% endif %}
+      {{ client.contact_name }}{% if client.contact_title %}<br>{{ client.contact_title }}{% endif %}</dd></div>
+    <div><dt>Prepared by</dt><dd>{{ team_names }}<br>{{ agency.name }}</dd></div>
+    <div><dt>Date</dt><dd class="num">{{ proposal.date }}</dd></div>
+    <div><dt>Valid until</dt><dd class="num">{{ proposal.valid_until }}</dd></div>
+  </dl>
+</div></section>
+
+{# ======================= SUMMARY ======================= #}
+<section class="sheet"><div class="pg">
+  {{ runhead() }}
+  {{ sec("summary", "Summary") }}
+  <div class="prose">
+    {% for p in executive_summary %}
+    <p class="{{ 'lead' if loop.first else '' }}">{{ p }}</p>
+    {% if loop.first and proof_line %}<p class="proof"><span class="label">Already built</span>{{ proof_line }}</p>{% endif %}
+    {% endfor %}
+  </div>
+  {% if outcomes %}
+  <div class="stats">
+    {% for o in outcomes %}<div class="stat"><b class="num">{{ o.value }}</b><span>{{ o.label }}</span></div>{% endfor %}
+  </div>
+  {% endif %}
+  <div class="deal">
+    {% for d in deal %}<div><span class="label">{{ d.label }}</span><b class="num">{{ d.value }}</b><span>{{ d.note }}</span></div>{% endfor %}
+  </div>
+  {{ foot() }}
+</div></section>
+
+{# ======================= WHERE YOU ARE TODAY ======================= #}
+<section class="sheet"><div class="pg">
+  {{ runhead() }}
+  {{ sec("today", "Where you are today") }}
+  <p class="lead">{{ current_state.summary }}</p>
+  {% if current_state.quote %}
+  <blockquote class="quote">“{{ current_state.quote.text }}”<cite>{{ current_state.quote.speaker }}, {{ source.cite }}, {{ call_date }}</cite></blockquote>
+  {% endif %}
+  {% if current_state.stats %}
+  <div class="stats">
+    {% for s in current_state.stats %}<div class="stat"><b class="num">{{ s.value }}</b><span>{{ s.label }}</span></div>{% endfor %}
+  </div>
+  {% endif %}
+  {% if roi %}
+  <table class="cost">
+    <thead><tr><th>What it costs to wait</th><th>Per month</th></tr></thead>
+    <tbody>
+      {% for r in roi.cost_rows %}
+      <tr><td>{{ r.label }}{% if r.math %}<div class="math num">{{ r.math }}</div>{% endif %}</td><td class="num">{{ r.monthly }}</td></tr>
+      {% endfor %}
+    </tbody>
+    <tfoot><tr><td>Total, every month you wait</td><td class="num">{{ roi.monthly_loss }}</td></tr></tfoot>
+  </table>
+  <p class="note">These figures use conservative numbers from {{ source.from }}, so the real cost is probably higher. That works out to about {{ roi.annual_loss }} a year.</p>
+  {% endif %}
+  {{ foot() }}
+</div></section>
+
+{# ======================= WHAT WE'LL BUILD (up to 4 workflows per page) ======================= #}
+{% for chunk in workflow_pages %}
+<section class="sheet"><div class="pg">
+  {{ runhead() }}
+  {{ sec("build", "What we’ll build" if loop.first else "What we’ll build, continued") }}
+  <div class="flows">
+    {% for w in chunk %}
+    <div class="flow"><h3>{{ w.name }}</h3><dl>
+      <dt>When</dt><dd>{{ w.when }}</dd>
+      <dt>What happens</dt><dd>{{ w.what_happens }}</dd>
+      <dt>Result</dt><dd>{{ w.result }}</dd></dl></div>
+    {% endfor %}
+  </div>
+  {% if video and loop.last %}
+  <div class="video">
+    <span class="play" aria-hidden="true"></span>
+    <div class="video-copy">
+      <span class="label">Video walkthrough · 2 min · free</span>
+      <h3>{{ video.heading }}</h3>
+      <p>{{ video.text }}</p>
+      {% if video.url %}<a class="video-link" href="{{ video.url }}">{{ video.url }}</a>{% else %}<span class="video-blank"></span>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {{ foot() }}
+</div></section>
+{% endfor %}
+
+{# ======================= SCOPE & TIMELINE ======================= #}
+<section class="sheet"><div class="pg">
+  {{ runhead() }}
+  {{ sec("scope", "Scope and timeline") }}
+  <div class="timeline">
+    {% for t in timeline %}<div class="step"><b>{{ t.label }}</b><span>{{ t.text }}</span></div>{% endfor %}
+  </div>
+  <div class="cols">
+    <div class="list"><h3>Included</h3><ul>{% for i in included %}<li>{{ i }}</li>{% endfor %}</ul></div>
+    <div class="list out"><h3>Not included</h3><ul>{% for i in not_included %}<li>{{ i }}</li>{% endfor %}</ul></div>
+  </div>
+  {% if client_responsibilities %}
+  <div class="list"><h3>What we need from you</h3><ul>{% for i in client_responsibilities %}<li>{{ i }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  {{ foot() }}
+</div></section>
+
+{# ======================= INVESTMENT ======================= #}
+<section class="sheet"><div class="pg">
+  {{ runhead() }}
+  {{ sec("investment", "Investment") }}
+  <div class="tiers n{{ options | length }}" style="--n:{{ options | length }}">
+    {% for o in options %}
+    <div class="tier{{ ' rec' if o.recommended }}"><span class="tag">{{ 'Recommended' if o.recommended and options | length > 1 else '' }}</span><h3>{{ o.name }}</h3>
+      <div class="price"><b class="num">{{ o.setup }}</b><span class="num">{{ o.price_note }}</span></div>
+      <ul>{% for i in o.includes %}<li>{{ i }}</li>{% endfor %}</ul></div>
+    {% endfor %}
+  </div>
+  {% if roi %}
+  <div class="roi-wrap">
+  <p class="roi-title">Return on {{ roi.featured.name }}</p>
+  <div class="roi">
+    <div><b class="num">{{ roi.featured.year_one }}</b><span>year one: setup plus 12 months</span></div>
+    <div><b class="num">{{ roi.annual_recovered }}</b><span>a year recovered, if we win back {{ roi.recovery_pct }} of today’s cost</span></div>
+    <div><b class="num hl">{{ roi.featured.multiple }}</b><span>return in year one</span></div>
+    <div><b class="num">{{ roi.featured.payback }}</b><span>until the setup fee has paid for itself</span></div>
+  </div>
+  </div>
+  {% endif %}
+  <p class="terms">{{ payment_terms }}</p>
+  {{ foot() }}
+</div></section>
+
+{# ======================= ABOUT (only when there is something to show) ======================= #}
+{% if show_about %}
+<section class="sheet"><div class="pg">
+  {{ runhead() }}
+  {{ sec("about", "Why " ~ agency.name) }}
+  {% if about.bio %}<p class="lead">{{ about.bio }}</p>{% endif %}
+  {% if about.case_studies %}
+  <div class="cases" style="--n:{{ about.case_studies | length }}">
+    {% for c in about.case_studies %}<div class="case"><b class="num">{{ c.metric }}</b><span>{{ c.result }}</span><small>{{ c.client }}</small></div>{% endfor %}
+  </div>
+  {% endif %}
+  {% if about.testimonials %}
+  <div class="testimonials">
+    {% for t in about.testimonials %}<blockquote class="quote">“{{ t.quote }}”<cite>{{ t.name }}{% if t.role %}, {{ t.role }}{% endif %}</cite></blockquote>{% endfor %}
+  </div>
+  {% endif %}
+  {{ foot() }}
+</div></section>
+{% endif %}
+
+{# ======================= TERMS & NEXT STEP (blocks spaced evenly down the page) ======================= #}
+<section class="sheet"><div class="pg even">
+  {{ runhead() }}
+  {{ sec("next", "Terms and next step") }}
+  {% if guarantee %}
+  <div class="guarantee"><h3>Our guarantee</h3><p>{{ guarantee }}</p></div>
+  {% endif %}
+  <div class="list"><h3>Your data and AI</h3><ul>{% for t in ai_terms %}<li>{{ t }}</li>{% endfor %}</ul></div>
+    <div class="cta-box">
+      <h3>Next step</h3>
+      {% if source.cite == "job post" %}
+      <p>Reply with a few times you’re free this week and we’ll walk you through this plan on a 15-minute call. Approve by <b class="num">{{ proposal.sign_by }}</b> and we start on <b class="num">{{ proposal.kickoff }}</b>{% if urgency_note %}, {{ urgency_note }}{% else %}.{% endif %}</p>
+      {% else %}
+      <p>Sign by <b class="num">{{ proposal.sign_by }}</b> and we start on <b class="num">{{ proposal.kickoff }}</b>{% if urgency_note %}, {{ urgency_note }}{% else %}.{% endif %}</p>
+      {% endif %}
+      <p class="contact">{{ team_names }}{% for c in contact_bits %} · {{ c }}{% endfor %}</p>
+    </div>
+    <div class="sign"><div>Signed for {{ client.company }}</div><div>Name and title</div><div>Date</div></div>
+  {{ foot() }}
+</div></section>
+
+<script>
+  // Page numbers: the cover counts as page 1 but shows none.
+  const sheets = document.querySelectorAll('.sheet');
+  sheets.forEach((s, i) => { const n = s.querySelector('.pageno'); if (n) n.textContent = (i + 1) + ' / ' + sheets.length; });
+
+  // Fill each page so there are no big empty areas:
+  //  1. Scale the page's content blocks up (max 1.1x) until they nearly fill the page.
+  //     Section headings keep one size everywhere so pages still match.
+  //  2. Share whatever space is left evenly between the blocks (and below the last one).
+  //     The last page (.even) has no cap, so its blocks sit evenly down the page.
+  // The cover headline no longer scales up (Josh, 2026-11-08: too big).
+  const MAX_ZOOM = 1.1, COVER_MAX_ZOOM = 1;   // lowered 2026-11-08: Josh found text too big
+
+  function blocksOf(pg) {
+    return [...pg.children].filter(el => !el.matches('.runhead, .foot'));
+  }
+  function freeSpace(pg, blocks) {
+    const foot = pg.querySelector('.foot');
+    const gap = parseFloat(getComputedStyle(pg).rowGap) || 0;
+    return foot.getBoundingClientRect().top - blocks[blocks.length - 1].getBoundingClientRect().bottom - gap;
+  }
+  function searchZoom(apply, fits, max) {
+    let lo = 1, hi = max;
+    apply(hi); if (fits()) return;
+    for (let i = 0; i < 10; i++) { const mid = (lo + hi) / 2; apply(mid); if (fits()) lo = mid; else hi = mid; }
+    apply(lo);
+  }
+  function fitPage(pg) {
+    const foot = pg.querySelector('.foot');
+    const blocks = blocksOf(pg);
+    if (!foot || blocks.length < 2) return;
+    const scalable = blocks.filter(el => !el.matches('.sec'));
+    const noWrapOverflow = () => [...pg.querySelectorAll('.stat b, .price b, .roi b')].every(e => e.scrollWidth <= e.clientWidth + 1);
+    const fits = () => freeSpace(pg, blocks) >= 0 && pg.scrollHeight <= pg.clientHeight + 1 && noWrapOverflow();
+    if (!fits()) return;                                   // already full or overflowing: leave as is
+    searchZoom(z => scalable.forEach(b => b.style.zoom = z), fits, MAX_ZOOM);
+
+    const items = blocks.flatMap(el => el.matches('.flows') ? [...el.children] : [el]);
+    const spaced = items.slice(2);                          // heading stays attached to the first block
+    const free = freeSpace(pg, blocks);
+    if (free <= 0 || !spaced.length) return;
+    const weight = b => b.matches('.sign') ? 2 : 1;        // signature lines sit further below "Next step" (Josh, 2026-11-08)
+    const extra = free / (spaced.reduce((s, b) => s + weight(b), 0) + 1);
+    spaced.forEach(b => b.style.marginTop = (parseFloat(b.style.marginTop) || 0) + extra * weight(b) / (parseFloat(b.closest('[style*="zoom"]')?.style.zoom) || 1) + 'px');
+  }
+  function fitCover(pg) {
+    const main = pg.querySelector('.cv-main'), top = pg.querySelector('.cv-top');
+    if (!main || !top) return;
+    const fits = () => main.getBoundingClientRect().top - top.getBoundingClientRect().bottom >= pg.clientWidth * 0.08
+                       && pg.scrollHeight <= pg.clientHeight + 1;
+    searchZoom(z => main.style.zoom = z, fits, COVER_MAX_ZOOM);
+  }
+  window.layoutReady = document.fonts.ready.then(() => {
+    document.querySelectorAll('.sheet.cover .pg').forEach(fitCover);
+    document.querySelectorAll('.sheet:not(.cover) .pg').forEach(fitPage);
+    return true;
+  });
+</script>
+</body>
+</html>
